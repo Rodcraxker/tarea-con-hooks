@@ -1,3 +1,24 @@
+/* Variables para una fácil gestión de la paleta */
+:root {
+  --color-primary: #007aff; 
+  --color-primary-hover: #005fcc;
+  --color-background: #f2f2f7; 
+  --color-surface: #ffffff; 
+  --color-text-dark: #1c1c1e; 
+  --color-text-medium: #666666; 
+  --color-border-subtle: #d1d1d6; 
+  --color-shadow-light: rgba(0, 0, 0, 0.08);
+  --color-shadow-medium: rgba(0, 0, 0, 0.15);
+  --color-error: #ff3b30; 
+}
+
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+}
+
 #root {
   max-width: 1200px;
   margin: 0 auto;
@@ -8,139 +29,158 @@
   min-height: 100vh;
 }
 
+/* Encabezado */
 header {
   text-align: center;
   padding: 2rem 0;
-  border-bottom: 2px solid #646cff;
-  margin-bottom: 2rem;
+  /* Eliminamos el borde duro, usamos una sombra sutil o un separador más claro */
+  border-bottom: 1px solid var(--color-border-subtle); 
+  margin-bottom: 2.5rem;
 }
 
 header h1 {
   margin: 0;
-  font-size: 2.5rem;
-  color: #646cff;
+  font-size: 2.8rem; /* Un poco más grande y elegante */
+  color: var(--color-text-dark); /* Títulos en negro/oscuro */
+  font-weight: 700; /* Seminegrita */
 }
 
 header p {
   margin: 0.5rem 0 0 0;
-  color: #888;
+  color: var(--color-text-medium);
+  font-size: 1.1rem;
 }
 
 main {
   padding: 1rem;
 }
 
-/* Estilos para la lista de posts */
+/* --- Estilos para la lista de posts (Grid) --- */
 .posts-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1.5rem;
+  gap: 2rem; /* Espaciado generoso */
   margin-top: 2rem;
 }
 
 .post-card {
-  background: #f9f9f9;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px; /* Bordes más redondeados */
   padding: 1.5rem;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 3px var(--color-shadow-light); /* Sombra muy sutil */
 }
 
 .post-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border-color: #646cff;
+  transform: translateY(-2px); /* Movimiento sutil */
+  box-shadow: 0 4px 8px var(--color-shadow-light), 
+              0 8px 16px var(--color-shadow-light); /* Sombra más definida al pasar el ratón */
+  border-color: var(--color-primary); /* Borde azul al hacer hover */
 }
 
 .post-card h3 {
   margin: 0 0 0.5rem 0;
-  color: #333;
-  font-size: 1.2rem;
+  color: var(--color-text-dark);
+  font-size: 1.3rem;
+  font-weight: 600; /* Semibold */
 }
 
 .post-card p {
   margin: 0;
-  color: #666;
+  color: var(--color-text-medium);
   line-height: 1.5;
+  font-size: 0.95rem;
 }
 
-/* Estilos para el detalle del post */
+/* --- Estilos para el detalle del post --- */
 .detalle-container {
   max-width: 800px;
   margin: 2rem auto;
 }
 
 .detalle-post {
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 2rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  padding: 3rem; /* Más padding para sensación premium */
+  box-shadow: 0 4px 12px var(--color-shadow-light);
 }
 
 .detalle-post h2 {
   margin: 0 0 1rem 0;
-  color: #333;
-  font-size: 2rem;
+  color: var(--color-text-dark);
+  font-size: 2.2rem;
+  font-weight: 700;
 }
 
 .detalle-post .autor {
-  background: #f0f0f0;
+  background: var(--color-background); /* Fondo gris claro */
   padding: 1rem;
-  border-radius: 4px;
-  margin: 1rem 0;
+  border-radius: 8px; /* Bordes redondeados */
+  margin: 1.5rem 0;
+  font-size: 1rem;
+  border-left: 4px solid var(--color-primary); /* Barra lateral para énfasis */
 }
 
 .detalle-post .autor strong {
-  color: #646cff;
+  color: var(--color-primary);
+  font-weight: 600;
 }
 
 .detalle-post .contenido {
   line-height: 1.8;
-  color: #444;
-  font-size: 1.1rem;
+  color: var(--color-text-dark);
+  font-size: 1.15rem;
+  margin-top: 2rem;
 }
 
+/* Botón "Volver" con estilo de botón de sistema */
 .boton-volver {
   display: inline-block;
   padding: 0.8rem 1.5rem;
-  background: #646cff;
+  background: var(--color-primary);
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px; /* Bordes redondeados de botón de sistema */
   cursor: pointer;
   text-decoration: none;
   font-size: 1rem;
+  font-weight: 600;
   margin-bottom: 1rem;
-  transition: background 0.3s;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 4px var(--color-shadow-light);
 }
 
 .boton-volver:hover {
-  background: #535bf2;
+  background: var(--color-primary-hover);
+  box-shadow: 0 4px 8px var(--color-shadow-light);
 }
 
-/* Estados de carga y error */
+/* --- Estados de carga y error --- */
 .cargando, .error {
   text-align: center;
   padding: 3rem;
   font-size: 1.2rem;
+  border-radius: 12px;
 }
 
 .cargando {
-  color: #646cff;
+  color: var(--color-primary);
 }
 
 .error {
-  color: #f44336;
-  background: #ffebee;
-  border-radius: 8px;
+  color: var(--color-error);
+  background: #fff0f0; /* Fondo muy suave para errores */
+  border: 1px solid var(--color-error);
   margin: 2rem auto;
   max-width: 600px;
 }
 
 .spinner {
-  border: 4px solid #f3f3f3;
-  border-top: 4px solid #646cff;
+  border: 4px solid #e5e5ea; /* Gris muy claro */
+  border-top: 4px solid var(--color-primary);
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -152,19 +192,31 @@ main {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+
+/* Campo de entrada (Input) */
 .input-filtro {
   width: 300px;
-  padding: 10px;
+  padding: 10px 15px; /* Más padding horizontal */
   margin-bottom: 20px;
-  border-radius: 8px;
-  border: none;
+  border-radius: 10px;
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-surface);
   outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-size: 1rem;
 }
 
+.input-filtro:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2); /* Sombra de foco azul sutil */
+}
+
+/* Info de Usuario (Asumo un fondo oscuro por el código original, similar a un modo oscuro) */
 .usuario-info {
-  background: #222;
+  background: #1c1c1e; /* Fondo oscuro de iOS/macOS Dark Mode */
   padding: 20px;
   margin-top: 20px;
-  border-radius: 10px;
-  color: white;
+  border-radius: 12px;
+  color: var(--color-surface); /* Texto blanco */
+  box-shadow: 0 4px 12px var(--color-shadow-medium);
 }

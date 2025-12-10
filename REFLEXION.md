@@ -1,38 +1,42 @@
-Reflexión sobre la implementación
-1️⃣ ¿Cómo mejoraría la implementación de useFetch?
+¿Cómo mejoraría la implementación de useFetch?
+La implementación actual funciona, pero tiene limitaciones. Yo la mejoraría así:
 
-La implementación actual funciona, pero tiene limitaciones.
-Yo la mejoraría así:
+Agregar soporte para abortar peticiones con AbortController.
 
-Agregar soporte para abortar peticiones con AbortController
 → Esto evita errores cuando cambiamos de página rápido.
 
-Permitir recargar manualmente
-→ Por ejemplo devolver una función refetch()
+Permitir recargar manualmente.
 
-Agregar manejo de estados más detallados
+→ Por ejemplo devolver una función refetch().
+
+Agregar manejo de estados más detallados.
+
 → “idle”, “loading”, “success”, “error”.
 
-Evitar llamadas si la URL no cambia
-→ Memorizar resultado con useMemo o cache.
+Evitar llamadas si la URL no cambia.
 
-Ejemplo de mejora:
+→ Memorizar resultado con useMemo o caché.
 
-"const controller = new AbortController();
+Ejemplo de mejora (AbortController):
+
+JavaScript
+
+const controller = new AbortController();
 fetch(url, { signal: controller.signal });
-return () => controller.abort();"
-
-En el formulario de creación/edición de post, ¿cómo actualizamos el estado sin manejar cada campo por separado?
-
+return () => controller.abort();
+2️⃣ En el formulario de creación/edición de post, ¿cómo actualizamos el estado sin manejar cada campo por separado?
 La forma más eficiente es manejar un único estado objeto, por ejemplo:
+
+JavaScript
 
 const [form, setForm] = useState({
   title: "",
   body: "",
   userId: 1
 });
-
 Y actualizarlo así:
+
+JavaScript
 
 setForm({
   ...form,
